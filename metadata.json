@@ -1,0 +1,6 @@
+{
+  "name": "BTech AIML Hub",
+  "description": "All-in-one B.Tech CSE (AI & ML) study portal with interactive ML tutorials, curated study materials, project blueprints, dark mode, and GitHub Pages deployment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
