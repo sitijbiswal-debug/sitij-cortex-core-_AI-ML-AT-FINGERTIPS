@@ -3,7 +3,6 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { RepoAuditSection } from './components/RepoAuditSection';
 import { ResourcesSection } from './components/ResourcesSection';
 import { TopicsSection } from './components/TopicsSection';
 import { TutorialsSection } from './components/TutorialsSection';
@@ -71,6 +70,18 @@ export default function App() {
     []
   );
 
+  const { totalHours, completedHours } = useMemo(() => {
+    const doneSet = new Set(completedTopics);
+    return TOPICS.reduce(
+      (acc, topic) => {
+        acc.totalHours += topic.estimatedHours;
+        if (doneSet.has(topic.id)) acc.completedHours += topic.estimatedHours;
+        return acc;
+      },
+      { totalHours: 0, completedHours: 0 }
+    );
+  }, [completedTopics]);
+
   const handleToggleTopic = (topicId: string) => {
     setCompletedTopics((prev) =>
       prev.includes(topicId) ? prev.filter((id) => id !== topicId) : [...prev, topicId]
@@ -92,16 +103,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <Header onNavigate={handleNavigate} />
+      <Header
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        onNavigate={handleNavigate}
+      />
 
       <main>
         <HeroSection
-          darkMode={darkMode}
-          onToggleTheme={() => setDarkMode((prev) => !prev)}
           completedTopics={completedTopics.length}
           totalTopics={TOPICS.length}
+          completedHours={completedHours}
+          totalHours={totalHours}
           completedMilestones={completedMilestones.length}
           totalMilestones={totalMilestones}
+          totalProjects={PROJECTS.length}
           onNavigate={handleNavigate}
         />
 
@@ -118,8 +134,6 @@ export default function App() {
         />
 
         <ResourcesSection />
-
-        <RepoAuditSection />
       </main>
 
       <Footer onNavigate={handleNavigate} />

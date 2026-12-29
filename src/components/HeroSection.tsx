@@ -1,28 +1,33 @@
 import { useState } from 'react';
-import { ArrowRight, Moon, Sun } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import heroImage from '../assets/images/hero_aiml_workbench_1798385551031.jpg';
+import { SITE_CONFIG } from '../data/site';
 
 interface HeroSectionProps {
-  darkMode: boolean;
-  onToggleTheme: () => void;
   completedTopics: number;
   totalTopics: number;
+  completedHours: number;
+  totalHours: number;
   completedMilestones: number;
   totalMilestones: number;
+  totalProjects: number;
   onNavigate: (sectionId: string) => void;
 }
 
 export function HeroSection({
-  darkMode,
-  onToggleTheme,
   completedTopics,
   totalTopics,
+  completedHours,
+  totalHours,
   completedMilestones,
   totalMilestones,
+  totalProjects,
   onNavigate,
 }: HeroSectionProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const topicPct = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+  const milestonePct =
+    totalMilestones > 0 ? Math.round((completedMilestones / totalMilestones) * 100) : 0;
 
   return (
     <section
@@ -34,19 +39,20 @@ export function HeroSection({
           {/* Left editorial column */}
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="text-sm font-medium text-sky-700 dark:text-sky-400">
-              B.Tech CSE (AI &amp; ML) · Curated by Sitij Biswal (Invince)
+              {SITE_CONFIG.tagline} · Curated by {SITE_CONFIG.author}
             </p>
-            <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50">
-              Master AI &amp; Machine Learning from math to production.
+            <h1 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50">
+              Core AI &amp; Machine Learning from math to production.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              A focused study portal combining essential semester topics, live browser simulations, open textbooks, datasets, and portfolio-ready project blueprints — built for fast revision and ready for GitHub Pages.
+              A focused B.Tech CSE (AI &amp; ML) workspace pairing foundational algorithms, Python/PyTorch snippets, live browser labs, open textbooks, and portfolio-ready project blueprints — built for clarity, speed, and deep understanding.
             </p>
 
-            {/* Primary action + theme toggle in workspace bar */}
+            {/* Primary actions */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
+                id="hero-explore-curriculum"
                 onClick={() => onNavigate('topics')}
                 className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
               >
@@ -56,31 +62,22 @@ export function HeroSection({
 
               <button
                 type="button"
+                id="hero-open-lab"
                 onClick={() => onNavigate('tutorials')}
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
               >
                 Open Interactive Lab
               </button>
 
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-pressed={darkMode}
-                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              <a
+                href={SITE_CONFIG.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:text-sky-700 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:text-sky-400"
               >
-                {darkMode ? (
-                  <>
-                    <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                    Light Mode
-                  </>
-                ) : (
-                  <>
-                    <Moon className="h-4 w-4 text-slate-600" aria-hidden="true" />
-                    Dark Mode
-                  </>
-                )}
-              </button>
+                GitHub
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -127,50 +124,81 @@ export function HeroSection({
 
         {/* Full-width 4-column summary strip directly below hero split */}
         <div className="mt-10 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 md:grid-cols-4 dark:border-slate-800">
-          <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <button
+            type="button"
+            onClick={() => onNavigate('topics')}
+            className="group text-left transition-colors"
+          >
+            <p className="text-xs font-medium text-slate-500 transition-colors group-hover:text-sky-700 dark:text-slate-400 dark:group-hover:text-sky-400">
               Curriculum Topics
             </p>
             <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
               {completedTopics} / {totalTopics}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-2 h-1 w-full max-w-[160px] overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div
+                className="h-full bg-sky-600 transition-all duration-300 dark:bg-sky-400"
+                style={{ width: `${topicPct}%` }}
+              />
+            </div>
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
               {topicPct}% completed locally
             </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Interactive Tutorials
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('topics')}
+            className="group text-left transition-colors"
+          >
+            <p className="text-xs font-medium text-slate-500 transition-colors group-hover:text-sky-700 dark:text-slate-400 dark:group-hover:text-sky-400">
+              Estimated Study Time
             </p>
             <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-              3 Labs
+              {completedHours} / {totalHours}h
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+              Across 4 core tracks
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('tutorials')}
+            className="group text-left transition-colors"
+          >
+            <p className="text-xs font-medium text-slate-500 transition-colors group-hover:text-sky-700 dark:text-slate-400 dark:group-hover:text-sky-400">
+              Interactive Labs
+            </p>
+            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+              3 Live Labs
+            </p>
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
               Optimizer, activations, metrics
             </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('projects')}
+            className="group text-left transition-colors"
+          >
+            <p className="text-xs font-medium text-slate-500 transition-colors group-hover:text-sky-700 dark:text-slate-400 dark:group-hover:text-sky-400">
               Project Milestones
             </p>
             <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
               {completedMilestones} / {totalMilestones}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              6 structured project blueprints
+            <div className="mt-2 h-1 w-full max-w-[160px] overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div
+                className="h-full bg-sky-600 transition-all duration-300 dark:bg-sky-400"
+                style={{ width: `${milestonePct}%` }}
+              />
+            </div>
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+              {totalProjects} structured blueprints
             </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Target Repository
-            </p>
-            <p className="mt-1 truncate font-mono text-lg font-semibold text-slate-900 dark:text-slate-100">
-              btech-aiml-hub-
-            </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              GitHub Pages workflow ready
-            </p>
-          </div>
+          </button>
         </div>
       </div>
     </section>

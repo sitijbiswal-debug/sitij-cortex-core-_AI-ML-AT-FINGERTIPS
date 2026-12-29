@@ -7,7 +7,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   const isGitHubPages = process.env.GITHUB_PAGES === 'true';
   return {
-    base: isGitHubPages ? '/btech-aiml-hub-/' : '/',
+    base: isGitHubPages ? '/sitij-cortex-core-_AI-ML-AT-FINGERTIPS/' : '/',
     plugins: [
       react(),
       tailwindcss(),
