@@ -42,9 +42,15 @@ export function TopicsSection({ completedIds, onToggleComplete }: TopicsSectionP
             </p>
           </div>
 
-          <p className="font-mono text-sm tabular-nums text-slate-500 dark:text-slate-400">
-            Showing {filteredTopics.length} of {TOPICS.length} topics
-          </p>
+          <div className="flex items-center gap-3 font-mono text-sm tabular-nums text-slate-500 dark:text-slate-400">
+            <span>
+              Showing {filteredTopics.length} of {TOPICS.length}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="text-emerald-700 dark:text-emerald-400">
+              {completedSet.size} done
+            </span>
+          </div>
         </div>
 
         {/* Filter & Search Bar */}

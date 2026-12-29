@@ -1,32 +1,39 @@
-import { REPO_METADATA } from '../data/repoAudit';
+import { SITE_CONFIG } from '../data/site';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
 }
+
+const FOOTER_LINKS = [
+  { id: 'topics', label: 'Curriculum' },
+  { id: 'tutorials', label: 'Labs' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'resources', label: 'Resources' },
+];
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-slate-400">
         <p>
-          BTech AIML Hub · Built for Sitij Biswal (Invince) · B.Tech CSE (AI &amp; ML)
+          {SITE_CONFIG.name} · {SITE_CONFIG.tagline} · Built by {SITE_CONFIG.author}
         </p>
         <div className="flex flex-wrap items-center gap-5">
-          {['topics', 'tutorials', 'projects', 'resources'].map((id) => (
+          {FOOTER_LINKS.map((link) => (
             <a
-              key={id}
-              href={`#${id}`}
+              key={link.id}
+              href={`#${link.id}`}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate(id);
+                onNavigate(link.id);
               }}
-              className="capitalize transition-colors hover:text-slate-900 dark:hover:text-slate-100"
+              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
             >
-              {id}
+              {link.label}
             </a>
           ))}
           <a
-            href={REPO_METADATA.url}
+            href={SITE_CONFIG.repoUrl}
             target="_blank"
             rel="noreferrer"
             className="transition-colors hover:text-sky-700 dark:hover:text-sky-400"

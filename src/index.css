@@ -16,10 +16,16 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
 
   code, pre, .font-mono {
     font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: rgba(2, 132, 199, 0.2);
+    color: inherit;
   }
 
   *:focus-visible {
