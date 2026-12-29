@@ -1,0 +1,57 @@
+# Sitij Cortex Core
+
+> AI & ML at Your Fingertips — a curated, interactive study portal for B.Tech CSE (AI & ML) learners created by Sitij Biswal (Invince).
+
+Sitij Cortex Core is a static React + TypeScript + Vite web application hosted on GitHub Pages. It brings together 12 core AI & Machine Learning modules (206 estimated study hours), 3 zero-dependency interactive browser labs, 6 portfolio-ready project blueprints with milestone checklists, and 12 curated open textbooks, courses, datasets, and Python toolkits. Progress and light/dark theme preferences persist locally in the browser (`localStorage`).
+
+## Site Links
+
+- [Home Portal](https://sitijbiswal-debug.github.io/sitij-cortex-core-_AI-ML-AT-FINGERTIPS/): Full single-page application covering curriculum, interactive labs, project blueprints, and open study resources
+- [Sitemap](https://sitijbiswal-debug.github.io/sitij-cortex-core-_AI-ML-AT-FINGERTIPS/sitemap.xml): Canonical XML sitemap for search engines
+- [Robots.txt](https://sitijbiswal-debug.github.io/sitij-cortex-core-_AI-ML-AT-FINGERTIPS/robots.txt): Crawler directives and sitemap reference
+- [GitHub Repository](https://github.com/sitijbiswal-debug/sitij-cortex-core-_AI-ML-AT-FINGERTIPS): Source code, unit tests, and GitHub Pages deployment workflow
+
+## Curriculum Modules (12)
+
+01. **Linear Algebra for ML** — Vector spaces, matrix factorizations, eigenvalues, and singular value decomposition that power embeddings, PCA, and neural layers.
+02. **Probability & Bayesian Inference** — Random variables, distributions, Bayes theorem, maximum likelihood estimation, and hypothesis testing for modeling uncertainty.
+03. **Multivariable Calculus & Optimization** — Partial derivatives, Jacobians, chain rule, convex objectives, and gradient-based optimizers including SGD with Momentum and Adam.
+04. **Python, NumPy & Data Engineering** — Vectorized numerical computing, relational data cleaning with Pandas/SQL, exploratory analysis, and reproducible notebook workflows.
+05. **Data Structures & Algorithms** — Asymptotic complexity, graphs, dynamic programming, heaps, and hash maps for technical interviews and efficient AI systems.
+06. **Supervised Learning & Evaluation** — Regression, logistic classification, SVMs, cross-validation, regularization, and metric selection under severe class imbalance.
+07. **Trees, Boosting & Tabular ML** — Decision trees, Random Forests, XGBoost, LightGBM, and SHAP explainability for real-world structured data tasks.
+08. **Unsupervised Learning & Intro RL** — Clustering, anomaly detection, dimensionality reduction, Markov Decision Processes, Q-learning, and policy gradients.
+09. **Neural Networks & Backpropagation** — Multi-layer perceptrons, autograd engines, weight initialization, BatchNorm/LayerNorm, dropout, and vanishing gradients.
+10. **Computer Vision & CNNs** — Spatial convolutions, ResNets, Vision Transformers (ViT), transfer learning, object detection, and semantic segmentation.
+11. **Transformers, LLMs & RAG** — Tokenization, scaled dot-product self-attention, positional encoding, LoRA fine-tuning, and Retrieval-Augmented Generation.
+12. **MLOps, Serving & Evaluation** — Experiment tracking, quantization, FastAPI model serving, Docker containers, CI/CD evaluation gates, and drift monitoring.
+
+## Interactive Browser Labs (3)
+
+- **Gradient Descent Visualizer** — Adjust learning rate, starting weight, and loss surface (convex quadratic, non-convex double well, rippled valley) to inspect convergence, oscillation, and divergence step by step.
+- **Activation Functions Lab** — Explore ReLU, Leaky ReLU, Sigmoid, Tanh, and GELU curves alongside live derivatives and interactive probe values.
+- **Confusion Matrix & Metrics Calculator** — Switch between balanced, imbalanced fraud, and high-recall screener presets or adjust TP/FP/FN/TN counts to watch Accuracy, Precision, Recall, Specificity, F1-Score, and Balanced Accuracy update live.
+
+## Project Blueprints (6)
+
+- **SMS & Phishing Threat Classifier** (Beginner) — End-to-end NLP classification pipeline using TF-IDF n-grams, calibrated Logistic Regression, and an interactive threshold tester.
+- **Handwritten Digit & Symbol CNN** (Beginner) — Compact PyTorch convolutional network with live augmentation, confusion matrix analysis, and ONNX browser export.
+- **Explainable Credit Risk Pipeline** (Intermediate) — Balanced tabular modeling workflow comparing Random Forests, XGBoost, and SHAP explanations for transparent lending decisions.
+- **Real-Time Ergonomics & Pose Coach** (Intermediate) — Lightweight webcam posture detector calculating joint angles from landmark keypoints to alert on slouching in real time.
+- **Syllabus-Grounded Study Q&A (RAG)** (Capstone) — Hybrid dense + keyword retrieval over lecture PDFs with inline citation spans, chunk evaluation, and hallucination checks.
+- **Tiny GPT Transformer from Scratch** (Capstone) — Minimal decoder-only language model implemented cleanly in PyTorch with BPE tokenization, causal masking, and sampling controls.
+
+## Curated Open Study Resources
+
+- [Dive into Deep Learning](https://d2l.ai/): Interactive textbook by Zhang, Lipton, Li & Smola with runnable PyTorch, JAX, and TensorFlow code
+- [An Introduction to Statistical Learning (Python)](https://www.statlearning.com/): Statistical learning textbook by James, Witten, Hastie, Tibshirani & Taylor
+- [Mathematics for Machine Learning](https://mml-book.github.io/): Linear algebra, calculus, and probability textbook by Deisenroth, Faisal & Ong
+- [Practical Deep Learning for Coders](https://course.fast.ai/): Project-first deep learning course by Jeremy Howard (fast.ai)
+- [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html): Neural network and GPT implementation series by Andrej Karpathy
+- [Hugging Face Learn Hub](https://huggingface.co/learn): Free hands-on NLP, LLM, vision, and RL courses
+- [Hugging Face Datasets Hub](https://huggingface.co/datasets): Open datasets for NLP, audio, vision, and multimodal ML
+- [UCI Machine Learning Repository](https://archive.ics.uci.edu/): Classic benchmark datasets for tabular ML
+- [Kaggle Datasets & Competitions](https://www.kaggle.com/datasets): Community datasets and real-world ML benchmarks
+- [PyTorch Official Tutorials](https://pytorch.org/tutorials/): Official deep learning guides and recipes
+- [Papers With Code](https://paperswithcode.com/): Research papers paired with reproducible code implementations
+- [uv Fast Python Package Manager](https://docs.astral.sh/uv/): Fast Python environment and dependency manager by Astral
