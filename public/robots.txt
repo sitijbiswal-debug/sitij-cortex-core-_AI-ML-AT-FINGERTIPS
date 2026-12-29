@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sitijbiswal-debug.github.io/sitij-cortex-core-_AI-ML-AT-FINGERTIPS/sitemap.xml
